@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block app_content %}
+    <h1>Student Dashboard</h1>
+    <p>Welcome, {{ current_user.username }}!</p>
+
+    <!-- Marks Card Section with Download Button -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Your Marks Card</h3>
+        <a href="{{ url_for('main.download_marks_card') }}" class="btn btn-primary">Download as PDF</a>
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Internal 1</th>
+                <th>Internal 2</th>
+                <th>Average (Internals)</th>
+                <th>Assignment</th>
+                <th>Total Marks</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if results %}
+                {% for result in results %}
+                <tr>
+                    <td>{{ result.subject }}</td>
+
+                    {# show internals or '-' #}
+                    <td>{{ result.internal_1 if result.internal_1 is not none else '-' }}</td>
+                    <td>{{ result.internal_2 if result.internal_2 is not none else '-' }}</td>
+
+                    {# average only when both internals present #}
+                    <td>
+                        {% if result.average is not none %}
+                            {{ '%.1f' | format(result.average) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    {# assignment may be None, show '-' #}
+                    <td>{{ result.assignment if result.assignment is not none else '-' }}</td>
+
+                    {# total: show value or 'Pending' badge when None #}
+                    <td>
+                        {% if result.total is not none %}
+                            <strong>{{ result.total }}</strong>
+                        {% else %}
+                            <span class="badge" style="background:#f59e0b;color:#fff;padding:.35em .6em;border-radius:.35rem;">
+                                Pending
+                            </span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="6" class="text-center">No marks have been entered for you yet.</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+
+    <!-- Upcoming Exams Section -->
+    <h3>Upcoming Exams</h3>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Exam Name</th>
+                <th>Date</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if schedules %}
+                {% for schedule in schedules %}
+                <tr>
+                    <td>{{ schedule.exam_name }}</td>
+                    <td>
+                        {% if schedule.exam_date %}
+                            {{ schedule.exam_date.strftime('%d-%m-%Y') }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if schedule.exam_time %}
+                            {{ schedule.exam_time.strftime('%I:%M %p') }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="3" class="text-center">No upcoming exams scheduled.</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+
+    <!-- Seating Arrangement Section -->
+    <h3>Your Seating Arrangements</h3>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Room Number</th>
+                <th>Seat Number</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if seating %}
+                {% for seat in seating %}
+                <tr>
+                    <td>{{ seat.room_number if seat.room_number is not none else '-' }}</td>
+                    <td>{{ seat.seat_number if seat.seat_number is not none else '-' }}</td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="2" class="text-center">No seating assignments available.</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+
+    <!-- Notifications Section -->
+    <h3>Notifications</h3>
+    {% if notifications %}
+        {% for notification in notifications %}
+            <div class="alert alert-info">{{ notification.message }}</div>
+        {% endfor %}
+    {% else %}
+        <p>No new notifications.</p>
+    {% endif %}
+{% endblock %}

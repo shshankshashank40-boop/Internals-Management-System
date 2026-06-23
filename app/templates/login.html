@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{# set the body_class variable expected by base.html #}
+{% set body_class = 'login-bg' %}
+
+{% block app_content %}
+<style>
+/* Small page-level overrides for the login split layout */
+.login-split {
+  display: flex;
+  min-height: calc(100vh - 140px); /* adjust if your nav/footer size differs */
+  gap: 0;
+}
+
+/* left = image, right = form */
+.login-split .image-side,
+.login-split .login-side {
+  flex: 1 1 50%;
+  min-height: inherit;
+  position: relative;
+}
+
+/* background image side */
+.login-split .image-side {
+  background-image: url("/static/images/bg.jpg");
+  background-position: right;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* subtle overlay for contrast */
+.login-split .image-side::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.18));
+}
+
+/* form side */
+.login-split .login-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  background: linear-gradient(180deg, rgb(0,0,0,0.18), rgb(0,0,0,0.18));
+}
+
+/* login card */
+.login-split .card {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 12px 30px rgba(2,6,23,0.12);
+  border: 1px solid rgba(15,23,42,0.06);
+  background: rgba(255,255,255,0.95);
+}
+
+/* optional: glassy card - uncomment to use */
+/*.login-split.login-glass .card {
+  background: rgba(255,255,255,0.62);
+  backdrop-filter: blur(6px) saturate(120%);
+}*/
+
+.login-split .card h1 {
+  margin-bottom: 1rem;
+  text-align: center;
+  color: #0f172a;
+}
+
+.login-split .form-group { margin-bottom: 1rem; }
+.login-split .btn { width: 100%; }
+
+@media (max-width: 860px) {
+  .login-split { flex-direction: column; min-height: auto; }
+  .login-split .image-side,
+  .login-split .login-side { flex: none; width: 100%; min-height: 36vh; }
+  .login-split .card { margin: -3.5rem auto 2rem; width: calc(100% - 2rem); }
+}
+</style>
+
+<div class="login-split">
+    <!-- IMAGE SIDE (left). To show image at right, swap the two divs below -->
+    <div class="image-side" role="img" aria-label="Campus building background"></div>
+
+    <!-- LOGIN SIDE -->
+    <div class="login-side">
+        <div class="card">
+            <h1>Sign In</h1>
+
+            <form method="POST" action="">
+                {{ form.hidden_tag() }}
+
+                <div class="form-group">
+                    {{ form.username.label(class="form-label") }}
+                    {{ form.username(class="form-control", placeholder="Enter your username") }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.password.label(class="form-label") }}
+                    {{ form.password(class="form-control", placeholder="Enter your password") }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.submit(class="btn btn-primary") }}
+                </div>
+            </form>
+
+            <p style="text-align:center; margin-top:1rem; color:#475569">
+                New User?
+                <a href="{{ url_for('main.register') }}" style="color:#2563eb; font-weight:600; text-decoration:none;">
+                    Register
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

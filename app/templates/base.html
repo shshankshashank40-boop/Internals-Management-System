@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - Internals Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =============================================
+           CLEAN PROFESSIONAL ENTERPRISE DESIGN
+           ============================================= */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+            color: #2d3748;
+            line-height: 1.6;
+        }
+
+        /* ===== LOGIN PAGE BACKGROUND (page specific) =====
+           Use the class "login-bg" on the body to activate.
+           Place your image at: static/images/login_bg.jpg
+        */
+        .login-bg {
+            /* image + subtle gradient fallback */
+            background:
+                linear-gradient(rgba(10, 10, 20, 0.25), rgba(10, 10, 20, 0.25)),
+                url("/static/images/bg.jpg") no-repeat center center fixed;
+            background-size: cover;
+            color: #f1f1f5; /* ensure content on login card can be light if desired */
+        }
+s
+        /* optional: dim overlay if you prefer keeping text dark on cards — used via an inner overlay */
+        .login-bg .card {
+            background: rgba(255,0,0,0.9); /* makes the card readable on top of image */
+        }
+
+        /* ===== MODERN NAVIGATION ===== */
+        nav {
+            background: rgb(192, 129, 56);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #3b82f6;
+        }
+        
+        .brand {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e40af;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        nav a {
+            color: #4b5563;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+        }
+        
+        nav a:hover {
+            color: #3b82f6;
+            background: #eff6ff;
+        }
+        
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* ===== CLEAN PROFESSIONAL CARDS ===== */
+        .card {
+            background: rgb(198, 204, 205);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e5e7eb;
+            animation: fadeIn 0.4s ease;
+        }
+        
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            transition: all 0.3s ease;
+        }
+        
+        .card h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+        
+        .card h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin: 2rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #374151;
+            margin: 1.5rem 0 1rem 0;
+        }
+        
+        /* ===== PROFESSIONAL BUTTONS ===== */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2563eb;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        .btn-info {
+            background: #7a3cd2;
+            color: white;
+        }
+        .btn-info:hover {
+            background: #784bdf;
+            box-shadow: 0 4px 12px rgba(156, 78, 208, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #10b981;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #059669;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #dc2626;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+        .btn-success {
+            background: #c7162e;
+            color: white;
+        }
+        .btn-success:hover {
+            background: #bc2337;
+            box-shadow: 0 4px 12px rgba(218, 49, 74, 0.3);
+        }
+        .btn-warning {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background: #d97706;
+        }
+        
+        .btn-outline {
+            background: white;
+            color: #803bf6;
+            border: 2px solid #3b82f6;
+        }
+        
+        .btn-outline:hover {
+            background: #6144d7;
+            color: white;
+        }
+        
+        /* ===== PROFESSIONAL TABLES ===== */
+        .table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 1.5rem 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            background: white;
+        }
+        
+        .table thead {
+            background: #1e40af;
+        }
+        
+        .table thead th {
+            padding: 1rem 1.2rem;
+            text-align: left;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .table tbody tr {
+            border-bottom: 1px solid #e5e7eb;
+            transition: all 0.2s ease;
+        }
+        
+        .table tbody tr:nth-child(even) {
+            background: #f9fafb;
+        }
+        
+        .table tbody tr:hover {
+            background: #eff6ff;
+            transform: scale(1.005);
+        }
+        
+        .table tbody td {
+            padding: 1rem 1.2rem;
+            color: #374151;
+            font-size: 0.95rem;
+        }
+        
+        .table tbody td:first-child {
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        /* ===== CLEAN FORM CONTROLS ===== */
+        .form-control {
+            width: 100%;
+            padding: 0.9rem 1.1rem;
+            border: 2px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+            background: white;
+            color: #1f2937;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .form-control:hover {
+            border-color: #9ca3af;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #374151;
+            font-size: 0.95rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        /* ===== PROFESSIONAL ALERTS ===== */
+        .alert {
+            padding: 1rem 1.3rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid;
+            animation: slideDown 0.3s ease;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        .alert-info {
+            background: #dbeafe;
+            border-color: #3b82f6;
+            color: #1e40af;
+        }
+        
+        .alert-success {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+        
+        .alert-danger {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+        
+        .alert-warning {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #92400e;
+        }
+        
+        /* ===== UTILITIES ===== */
+        .d-flex {
+            display: flex;
+        }
+        
+        .justify-content-between {
+            justify-content: space-between;
+        }
+        
+        .align-items-center {
+            align-items: center;
+        }
+        
+        .mb-3 {
+            margin-bottom: 1.5rem;
+        }
+        
+        .mt-3 {
+            margin-top: 1.5rem;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.4s ease;
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-top: 4rem;
+            border-top: 1px solid #e5e7eb;
+            background: rgb(190, 187, 187);
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+            
+            .card h1 {
+                font-size: 1.8rem;
+            }
+            
+            nav {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            nav a {
+                margin: 0.3rem 0;
+            }
+            
+            .table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<!-- allow child templates to inject a class (e.g. login-bg) -->
+<body class="{% block body_class %}{% endblock %}">
+
+    <!-- Clean Professional Navigation -->
+    <nav>
+        <div class="brand">🎓 Internals Management System</div>
+        <div>
+            {% if current_user.is_authenticated %}
+                <span style="margin-right: 1rem; color: #6b7280; font-weight: 600;">
+                    👤 {{ current_user.username }}
+                </span>
+                <a href="{{ url_for('main.logout') }}" class="btn btn-danger">Logout</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} fade-in">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Content Card -->
+        <div class="card fade-in">
+            {% block app_content %}{% endblock %}
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Internals Management System | NCE Hassan</p>
+        
+    </footer>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+
+{% block app_content %}
+    <h1>Admin Dashboard</h1>
+    <p>Welcome, {{ current_user.username }}!</p>
+    <hr>
+    
+    <div>
+        <a href="{{ url_for('main.manage_subjects') }}" class="btn btn-primary">Manage Subjects</a>
+        <a href="{{ url_for('main.exam_scheduling') }}" class="btn btn-info">Schedule Exams</a>
+        <a href="{{ url_for('main.seating_arrangement') }}" class="btn btn-secondary">Arrange Seating</a>
+        <a href="{{ url_for('main.reports') }}" class="btn btn-success">View Reports</a>
+        <a href="{{ url_for('main.audit_logs') }}" class="btn btn-warning">View Audit Logs</a>
+    </div>
+    <hr>
+
+    <div class="row">
+        <div class="col-md-4">
+            <h3>Add New Student</h3>
+            <form action="{{ url_for('main.add_student') }}" method="post">
+                {{ student_form.hidden_tag() }}
+                {{ wtf.quick_form(student_form, button_map={'submit': 'primary'}) }}
+            </form>
+        </div>
+        <div class="col-md-4">
+            <h3>Add New Faculty</h3>
+            <form action="{{ url_for('main.add_faculty') }}" method="post">
+                {{ faculty_form.hidden_tag() }}
+                {{ wtf.quick_form(faculty_form, button_map={'submit': 'primary'}) }}
+            </form>
+        </div>
+        <div class="col-md-4">
+            <h3>Post a Notification</h3>
+            <form action="{{ url_for('main.post_notification') }}" method="post">
+                {{ notification_form.hidden_tag() }}
+                {{ wtf.quick_form(notification_form, button_map={'submit': 'info'}) }}
+            </form>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block app_content %}
+
+<div class="container mt-4" style="max-width: 750px;">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Enter Marks</h2>
+        <a href="{{ url_for('main.faculty_dashboard') }}" class="btn btn-outline-secondary">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="card shadow-sm p-4">
+        <form method="POST" action="">
+            {{ form.hidden_tag() }}
+
+            <!-- Select Student -->
+            <div class="mb-3">
+                {{ form.student_id.label(class="form-label") }}
+                {{ form.student_id(class="form-select") }}
+            </div>
+
+            <!-- Subject -->
+            <div class="mb-3">
+                {{ form.subject.label(class="form-label") }}
+                {{ form.subject(class="form-control", placeholder="Enter subject name") }}
+            </div>
+
+            <!-- Internal 1 -->
+            <div class="mb-3">
+                {{ form.internal_1.label(class="form-label") }}
+                {{ form.internal_1(class="form-control", id="int1", placeholder="Internal 1 marks") }}
+            </div>
+
+            <!-- Internal 2 -->
+            <div class="mb-3">
+                {{ form.internal_2.label(class="form-label") }}
+                {{ form.internal_2(class="form-control", id="int2", placeholder="Internal 2 marks") }}
+            </div>
+
+            <!-- Assignment -->
+            <div class="mb-3">
+                {{ form.assignment.label(class="form-label") }}
+                {{ form.assignment(class="form-control", id="assign", placeholder="Assignment marks (optional)") }}
+            </div>
+
+            <!-- Live Preview -->
+            <div class="alert alert-info">
+                <strong>Average (Internal 1 & 2):</strong> <span id="avg">-</span>
+                <br>
+                <strong>Total (Average + Assignment):</strong> <span id="total">-</span>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="mt-3">
+                {{ form.submit(class="btn btn-primary w-100") }}
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- JS for Live Calculation -->
+<script>
+    function numeric(v) {
+        let n = parseFloat(v);
+        return isNaN(n) ? null : n;
+    }
+
+    function updatePreview() {
+        let i1 = numeric(document.getElementById("int1").value);
+        let i2 = numeric(document.getElementById("int2").value);
+        let assign = numeric(document.getElementById("assign").value);
+
+        let avgEl = document.getElementById("avg");
+        let totalEl = document.getElementById("total");
+
+        if (i1 === null || i2 === null) {
+            avgEl.innerText = "-";
+            totalEl.innerText = "-";
+            return;
+        }
+
+        let avg = (i1 + i2) / 2;
+        let total = avg + (assign ? assign : 0);
+
+        avgEl.innerText = avg % 1 === 0 ? avg.toFixed(0) : avg.toFixed(1);
+        totalEl.innerText = Math.round(total);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        ["int1", "int2", "assign"].forEach(id => {
+            let el = document.getElementById(id);
+            if (el) {
+                el.addEventListener("input", updatePreview);
+                el.addEventListener("change", updatePreview);
+            }
+        });
+    });
+</script>
+
+{% endblock %}

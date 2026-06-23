@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% import 'bootstrap/wtf.html' as wtf %}
+
+{% block app_content %}
+    <h1>Exam Scheduling</h1>
+    <div class="row">
+        <div class="col-md-4">
+            <h3>Schedule a New Exam</h3>
+            {{ wtf.quick_form(form, button_map={'submit': 'primary'}) }}
+        </div>
+        <div class="col-md-8">
+            <h3>Currently Scheduled Exams</h3>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Exam Name</th>
+                        <th>Course</th>
+                        <th>Semester</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for schedule in schedules %}
+                    <tr>
+                        <td>{{ schedule.exam_name }}</td>
+                        <td>{{ schedule.course }}</td>
+                        <td>{{ schedule.semester }}</td>
+                        <td>{{ schedule.exam_date.strftime('%d-%m-%Y') }}</td>
+                        <td>{{ schedule.exam_time.strftime('%I:%M %p') }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center">No exams have been scheduled yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

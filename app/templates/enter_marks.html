@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block app_content %}
+<h1>Enter Marks</h1>
+
+<form method="POST" action="">
+    {{ form.hidden_tag() }}
+
+    <div class="form-group">
+        {{ form.student_id.label(class="form-label") }}
+        {{ form.student_id(class="form-control") }}
+    </div>
+
+    <div class="form-group">
+        {{ form.subject.label(class="form-label") }}
+        {{ form.subject(class="form-control") }}
+    </div>
+
+    <div class="form-group">
+        {{ form.internal_1.label(class="form-label") }}
+        {{ form.internal_1(class="form-control", id="int1") }}
+    </div>
+
+    <div class="form-group">
+        {{ form.internal_2.label(class="form-label") }}
+        {{ form.internal_2(class="form-control", id="int2") }}
+    </div>
+
+    <div class="form-group">
+        {{ form.assignment.label(class="form-label") }}
+        {{ form.assignment(class="form-control", id="assign") }}
+    </div>
+
+    <!-- LIVE TOTAL PREVIEW -->
+    <div class="alert alert-info">
+        <strong>Average (Internal 1 & 2):</strong> <span id="avg">-</span><br>
+        <strong>Total Marks:</strong> <span id="total">-</span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit Marks</button>
+</form>
+
+<script>
+function updateTotal() {
+    let i1 = parseFloat(document.getElementById("int1").value) || 0;
+    let i2 = parseFloat(document.getElementById("int2").value) || 0;
+    let assign = parseFloat(document.getElementById("assign").value) || 0;
+
+    let avg = (i1 + i2) / 2;
+    let total = avg + assign;
+
+    document.getElementById("avg").innerText = isNaN(avg) ? "-" : avg.toFixed(1);
+    document.getElementById("total").innerText = isNaN(total) ? "-" : Math.round(total);
+}
+
+document.getElementById("int1").addEventListener("input", updateTotal);
+document.getElementById("int2").addEventListener("input", updateTotal);
+document.getElementById("assign").addEventListener("input", updateTotal);
+</script>
+
+{% endblock %}

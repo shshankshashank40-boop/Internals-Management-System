@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block app_content %}
+    <h1>Faculty Dashboard</h1>
+    <p>Welcome, {{ current_user.username }}!</p>
+
+    <h3>Students</h3>
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td><a href="{{ url_for('main.add_marks', student_id=student.id) }}">Enter Marks</a></td>
+
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
